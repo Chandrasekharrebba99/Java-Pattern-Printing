@@ -2,16 +2,19 @@ import java.util.*;
 class main{
     public static void main(String[] args){
         Scanner sc = new Scanner(System.in);
-        int num = sc.nextInt();
-        int num2 = sc.nextInt();
-        
-        String star = "-".repeat(num2);
-        System.out.println("+"+star+"+");
-        for(int i=0;i<num;i++){
-            String space = " ".repeat(num2-1);
-            System.out.println("| "+space+"|");
+        int rows = sc.nextInt();
+        int width = sc.nextInt();
+        sc.close();
+        if (rows < 0 || width < 0) {
+            return;
         }
-       System.out.println("+"+star+"+");
-        
+
+        String border = "+" + "-".repeat(width) + "+";
+        String interior = "|" + " ".repeat(width) + "|";
+        System.out.println(border);
+        for (int row = 0; row < rows; row++) {
+            System.out.println(interior);
+        }
+        System.out.println(border);
     }
 }
