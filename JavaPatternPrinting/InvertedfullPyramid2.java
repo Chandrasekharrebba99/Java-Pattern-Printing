@@ -1,18 +1,17 @@
-import java.util.*;
-class main{
-    public static void main(String[] args){
-        Scanner sc = new Scanner(System.in);
-        int num = sc.nextInt()+2;
+import java.util.Scanner;
+import java.util.StringJoiner;
 
-         for(int i=1;i<num+1;i++){
-             String spa =" ".repeat(i-1);
-             System.out.print(spa);
-             for(int j=1;j<num-i;j++){
-                 System.out.print(j+" ");
-             }
-             System.out.println();
+class main {
+    public static void main(String[] args) {
+        try (Scanner scanner = new Scanner(System.in)) {
+            int height = scanner.nextInt();
+            for (int width = height; width > 0; width--) {
+                StringJoiner row = new StringJoiner(" ");
+                for (int number = 1; number <= width; number++) {
+                    row.add(Integer.toString(number));
+                }
+                System.out.println(" ".repeat(height - width) + row);
+            }
         }
-      
-        
     }
 }
