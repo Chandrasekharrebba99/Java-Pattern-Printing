@@ -3,6 +3,10 @@ class main{
     public static void main(String[] args){
         Scanner sc = new Scanner(System.in);
         int num = sc.nextInt();
+        sc.close();
+        if (num <= 0) {
+            return;
+        }
         String spa1 = " ".repeat(num-1);
         System.out.println(spa1+"/\\");
         for(int i=2;i<num+1;i++){
@@ -15,7 +19,7 @@ class main{
             String star = " ".repeat((2*(num-i))-1);
             System.out.println(space+"\\ "+star+"/");
         }
-        String spas = " ".repeat(((num*2)/2)-1);
+        String spas = " ".repeat(num - 1);
         System.out.println(spas+"\\/");
     }
 }
