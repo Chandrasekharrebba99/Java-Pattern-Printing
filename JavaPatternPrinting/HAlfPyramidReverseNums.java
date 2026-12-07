@@ -1,27 +1,23 @@
-import java.util.*;
-class main{
-    public static void main(String[] args){
-        Scanner sc = new Scanner(System.in);
-        int num = sc.nextInt();
-        int N = sc.nextInt();
-        int num2 = num;
-        ArrayList<Integer> names = new ArrayList<Integer>();
-        for (int i = 1;i<N+1;i++){
-          for (int j=1;j<=i;j++){
-              names.add(num2);
-              num2+=1;
-        }
-       
-        }
-        Collections.reverse(names);
-        
-        int hn = names.get(0);
-        for (int i=1;i<=N;i++){
-            for(int j =0;j<i;j++){
-                System.out.print(hn+" ");
-                hn-=1;
+import java.util.Scanner;
+import java.util.StringJoiner;
+
+class main {
+    public static void main(String[] args) {
+        try (Scanner scanner = new Scanner(System.in)) {
+            int start = scanner.nextInt();
+            int height = scanner.nextInt();
+            if (height <= 0) {
+                return;
             }
-            System.out.println();
+
+            long next = start + (long) height * (height + 1L) / 2 - 1;
+            for (int row = 0; row < height; row++) {
+                StringJoiner numbers = new StringJoiner(" ");
+                for (int column = 0; column <= row; column++) {
+                    numbers.add(Long.toString(next--));
+                }
+                System.out.println(numbers);
+            }
         }
     }
 }
