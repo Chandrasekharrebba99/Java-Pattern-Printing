@@ -1,21 +1,26 @@
-import java.util.*;
-class main{
-    public static void main(String[] args){
-        Scanner sc = new Scanner(System.in);
-        int num = sc.nextInt();
-        for (int i=1;i<=num;i++){
-            System.out.print(i+" ");
-        }
-        System.out.println();
-        for (int i = 1;i<num;i++){
-            for(int j =1;j<=num-i;j++){
-                if((j==1) ||(j==(num-i))){
-                    System.out.print(j+" ");
-                }else{
-                     System.out.print("  ");
-                }
+import java.util.Scanner;
+
+class main {
+    public static void main(String[] args) {
+        try (Scanner scanner = new Scanner(System.in)) {
+            int size = scanner.nextInt();
+            if (size <= 0) {
+                return;
             }
-            System.out.println();
+
+            int digits = Integer.toString(size).length();
+            String cellFormat = "%" + digits + "s";
+            for (int width = size; width > 0; width--) {
+                StringBuilder row = new StringBuilder();
+                for (int column = 1; column <= width; column++) {
+                    if (column > 1) {
+                        row.append(' ');
+                    }
+                    boolean onBorder = width == size || column == 1 || column == width;
+                    row.append(String.format(cellFormat, onBorder ? Integer.toString(column) : ""));
+                }
+                System.out.println(row);
+            }
         }
     }
 }
