@@ -4,8 +4,13 @@ class main{
         Scanner sc = new Scanner(System.in);
         int N = sc.nextInt();
         int M = sc.nextInt();
-        for (int i=1;i<N+1;i++){
-            System.out.println("* ".repeat(M));
+        sc.close();
+        if (N <= 0 || M <= 0) {
+            return;
+        }
+        String row = "* ".repeat(M).trim();
+        for (int i = 0; i < N; i++) {
+            System.out.println(row);
         }
     }
 }
